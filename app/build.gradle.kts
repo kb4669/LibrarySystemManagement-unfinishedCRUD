@@ -30,15 +30,20 @@ android {
             )
         }
     }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
+
     kotlinOptions {
         jvmTarget = "11"
     }
+
     buildFeatures {
         compose = true
+        // ⭐ ADDED (required for ActivityAddBookBinding, etc.)
+        viewBinding = true
     }
 }
 
@@ -56,6 +61,7 @@ dependencies {
     implementation(libs.material)
     implementation(libs.androidx.activity)
     implementation(libs.androidx.constraintlayout)
+
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
@@ -64,12 +70,17 @@ dependencies {
     debugImplementation(libs.androidx.ui.tooling)
     debugImplementation(libs.androidx.ui.test.manifest)
 
-    // Added Firebase Authentication and Realtime Database
-    implementation("com.google.firebase:firebase-auth:23.0.0")
-    implementation("com.google.firebase:firebase-database:21.0.0")
-    implementation("com.google.firebase:firebase-auth") //firebase auth
-
-
-    // Added Firebase BOM (manages compatible versions)
+    // -------------------------------------------
+    // ✅ FIREBASE — USE BOM (correct, stable setup)
+    // -------------------------------------------
     implementation(platform("com.google.firebase:firebase-bom:33.5.1"))
+
+    // Firebase Auth
+    implementation("com.google.firebase:firebase-auth-ktx")
+
+    // Firestore (the missing dependency causing all your errors)
+    implementation("com.google.firebase:firebase-firestore-ktx")
 }
+
+
+
